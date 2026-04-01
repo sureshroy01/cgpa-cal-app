@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CGPA Calculator</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    width: 350px;
+    margin: auto;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease;
+}
+
+input {
+    margin: 5px;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    margin: 10px;
+    cursor: pointer;
+    background: #00c9a7;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #00b894;
+}
+
+.result {
+    font-size: 22px;
+    margin-top: 15px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>🎓 CGPA Calculator</h2>
+
+    <form method="POST">
+        <div id="subjects">
+            <div>
+                <input type="number" step="0.1" name="grade" placeholder="Grade" required>
+                <input type="number" step="0.1" name="credit" placeholder="Credit" required>
+            </div>
+        </div>
+
+        <button type="button" onclick="addSubject()">➕ Add</button>
+        <button type="submit">📊 Calculate</button>
+    </form>
+
+    {% if cgpa is not none %}
+        <div class="result">Your CGPA: {{ cgpa }}</div>
+    {% endif %}
+</div>
+
+<script>
+function addSubject() {
+    let div = document.createElement("div");
+    div.innerHTML = `
+        <input type="number" step="0.1" name="grade" placeholder="Grade" required>
+        <input type="number" step="0.1" name="credit" placeholder="Credit" required>
+    `;
+    document.getElementById("subjects").appendChild(div);
+}
+</script>
+
+</body>
+</html>
